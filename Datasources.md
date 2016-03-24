@@ -27,17 +27,11 @@ Human-only:
 - UNIPROT_TREMBL_SPARSE
 
 Human and model-organisms:
-- HGNC
+- All human-only files (above), plus
 - HOMOLOGENE
 - MGI_ENTREZGENE
 - MGI_MRKLIST
-- NCBIGENE_GENEINFO
-- NCBIGENE_REFSEQUNIPROTCOLLAB
 - RGD_GENES
-- PR_MAPPINGFILE
-- UNIPROT_IDMAPPING
-- UNIPROT_SWISSPROT
-- UNIPROT_TREMBL_SPARSE
 
 In addition to these &quot;core&quot; files, additional relationships can be
 constructed from the &quot;supplementary&quot; sources listed below.  Select as
