@@ -41,7 +41,9 @@ location that will be avilable to the Knowledgebase build.
 ### Database setup
 
 Create a new system user (`agraph`) that will be used to run Allegrograph and
-its associated toolchain.  Install [Allegrograph][agraph] and create:
+its associated toolchain.  Install [Allegrograph][agraph], either by purchasing the
+full version or by obtaining a short-term evaluation copy of the full version from 
+their sales group (sales@franz.com) and create:
 
 * a database user that will be used to programmatically access the repository,
   and
