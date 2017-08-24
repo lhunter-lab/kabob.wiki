@@ -1,0 +1,13 @@
+This page links to sample queries that can be run on KaBOB.
+
+# Metadata queries
+These queries demonstrate how to learn about which data sources have been imported into KaBOB.
+* [[Which ontologies have been imported into KaBOB?]]
+* [[What data sources have been imported into KaBOB?]]
+
+# Information Content Entity (ICE) queries
+Here are example queries that one might want to ask about the ICE space in KaBOB.
+* [[What data sources have links to PubMed?]]
+
+# Biological queries
+Here are example queries that one might ask about the biological representations comprising KaBOB. Queries marked with an asterisk (*) are taken from the original KaBOB paper.
