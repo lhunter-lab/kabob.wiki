@@ -11,3 +11,5 @@ Here are example queries that one might want to ask about the ICE space in KaBOB
 
 # Biological queries
 Here are example queries that one might ask about the biological representations comprising KaBOB. Queries marked with an asterisk (*) are taken from the original KaBOB paper.
+
+* [[Find drugs that interact with proteins encoded by genes with known associations to phenotypes]]
