@@ -1,4 +1,3 @@
-# Find drugs that interact with proteins encoded by genes with known associations to phenotypes
 ```sparql
 prefix franzOption_chunkProcessingAllowed: <franz:yes>
 prefix franzOption_clauseReorderer: <franz:identity>
