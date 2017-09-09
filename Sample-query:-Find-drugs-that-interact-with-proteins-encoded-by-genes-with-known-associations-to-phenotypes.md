@@ -6,7 +6,7 @@ PREFIX obo_pr: <http://purl.obolibrary.org/obo/pr#>
 PREFIX ccp: <http://ccp.ucdenver.edu/obo/ext/>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 
-# Drug interacts with protein encoded by gene with association to disease/phenotype.
+# Drug interacts with protein encoded by gene with association to disease/phenotype .
 
 select ?drug ?drug_label ?target ?target_label ?gene ?gene_label ?phenotype ?phenotype_label {
   # Start by finding the 'drug' class in bioworld, 
@@ -16,7 +16,7 @@ select ?drug ?drug_label ?target ?target_label ?gene ?gene_label ?phenotype ?phe
   ?drug rdfs:subClassOf ?drug_bioentity .
   
   # Find drugs that are involved in has_participant restrictions 
-  # as the object of owl:someValuesFrom relations.
+  # as the object of owl:someValuesFrom relations .
   ?drug_sc rdfs:subClassOf ?drug .
   ?drug_participant_r owl:someValuesFrom ?drug_sc .
   ?drug_participant_r rdf:type owl:Restriction .
@@ -24,14 +24,14 @@ select ?drug ?drug_label ?target ?target_label ?gene ?gene_label ?phenotype ?phe
   ccp:RO_0000057 obo:IAO_0000219 ?has_participant . # RO_0000057 = RO:has_participant; IAO_0000219 = IAO:denotes
   filter (?has_participant != obo:RO_0000057) #RO_0000057 = RO:has_participant
   
-  # Ee are looking for drug-target interactions, so here we ensure the 
-  # has_participant restriction is an attribute of a 'binding' event.
+  # We are looking for drug-target interactions, so here we ensure the 
+  # has_participant restriction is an attribute of a 'binding' event .
   ?binding_event rdfs:subClassOf ?drug_participant_r .
   ?binding_event rdfs:subClassOf ?binding .
   ccp:GO_0005488 obo:IAO_0000219 ?binding . # GO_0005488 = GO:binding; IAO_0000219 = IAO:denotes
   filter (?binding != obo:GO_0005488) # GO_0005488 = GO:binding
   
-  # Now find other participants in the binding event (most likely target proteins).
+  # Now find other participants in the binding event (most likely target proteins)
   ?binding_event rdfs:subClassOf ?target_participant_r .
   ?target_participant_r rdf:type owl:Restriction .
   ?target_participant_r owl:onProperty ?has_participant .
