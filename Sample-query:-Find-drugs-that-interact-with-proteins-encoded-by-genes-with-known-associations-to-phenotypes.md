@@ -1,12 +1,11 @@
 ```sparql
+# Find drugs that interact with proteins encoded by genes with known associations to phenotypes
 prefix franzOption_chunkProcessingAllowed: <franz:yes>
 prefix franzOption_clauseReorderer: <franz:identity>
 
 PREFIX obo_pr: <http://purl.obolibrary.org/obo/pr#>
 PREFIX ccp: <http://ccp.ucdenver.edu/obo/ext/>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
-
-# Drug interacts with protein encoded by gene with association to disease/phenotype .
 
 select ?drug ?drug_label ?target ?target_label ?gene ?gene_label ?phenotype ?phenotype_label {
   # Start by finding the 'drug' class in bioworld, 
