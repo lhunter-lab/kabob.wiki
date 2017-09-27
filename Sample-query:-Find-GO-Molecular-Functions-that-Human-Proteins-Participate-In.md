@@ -1,5 +1,6 @@
 ``` sparql
-# find GO Molecular Functions that Human Proteins Participate In
+# find GO molecular functions that human proteins participate in
+
 PREFIX franzOption_chunkProcessingAllowed: <franz:yes>
 PREFIX franzOption_clauseReorderer: <franz:identity>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
