@@ -1,5 +1,5 @@
 ```sparql  
-# find GO Biological Process that Human Proteins Participate In
+# find GO biological processes that human proteins participate in
 
 PREFIX franzOption_chunkProcessingAllowed: <franz:yes>
 PREFIX franzOption_clauseReorderer: <franz:identity>
