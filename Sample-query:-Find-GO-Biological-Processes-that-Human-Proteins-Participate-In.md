@@ -9,6 +9,10 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT DISTINCT ?protein_name ?GObp_name WHERE {
+values ?protein_id {
+ccp:UNIPROT_O43699
+ccp:UNIPROT_P15884
+}
   
 # get uniprot identifier dentoes a kabob protein
 ?protein_id obo:IAO_0000219 ?protein . # IAO_0000219 = IAO:denotes
