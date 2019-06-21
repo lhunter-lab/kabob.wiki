@@ -2,7 +2,7 @@ The final step of the installation comprises that actual construction of the KaB
 
 To initiate the KaBOB build, run the following command:
 
-> $ backend/scripts/blazegraph-specific-scripts/step3_build-kabob.sh -v $VERSION -k $KEY sh -c "cd /kabob.git && boot server --blazegraph -n kabobhuman build-kabob-blazegraph"
+> $ backend/scripts/blazegraph-specific-scripts/step3_build-kabob.sh -v $VERSION -k $KEY sh -c "cd /kabob.git && boot build-kabob-blazegraph"
 
 # Restoring from backup
 The build process makes several checkpoint backups during the build. These can be used to restore KaBOB to a previous state if there is an issue with one of the rules. This will hopefully be unnecessary for users, but could be required if developing KaBOB to include new content. Each backup has a unique name. To restore KaBOB to a particular backup, make sure the Blazegraph container is running and execute the following command:
