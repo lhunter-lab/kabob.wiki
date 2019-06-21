@@ -1,5 +1,3 @@
-**NOTE: UNDER CONSTRUCTION 6/19/19**
-
 The KaBOB Knowledge Base of Biology is a semantic integration of a variety of molecular biology resources, grounded in the Open Biomedical Ontologies. This wiki contains instructions for building and using KaBOB.
 
 For background and citation purposes, please see the [original KaBOB publication](https://www.ncbi.nlm.nih.gov/pubmed/25903923):
@@ -15,13 +13,13 @@ Please note that the active development branch is currently [bg-integration](htt
 * Running on a machine with a relatively large amount of RAM is also a requirement. The current setup has been tested using 60GB allocated to Blazegraph. This is likely higher than what is truly necessary. Further tests will be conducted to better define the memory requirements for building KaBOB.
 
 # Installation
-Please see the dedicated [installation wiki page]() for details on installing and building an instance of KaBOB.
+Please see the dedicated [installation wiki page](https://github.com/UCDenver-ccp/kabob/wiki/Installation-via-Docker) for details on installing and building an instance of KaBOB.
 
 # Knowledge Representation
-In order to effectively use KaBOB, an understanding of how it represents various aspects of biology is required. KaBOB uses [OWL](https://www.w3.org/TR/owl2-primer/) to formulate its representations of biology. Please see the dedicated [knowledge representation wiki page]() for further information.
+In order to effectively use KaBOB, an understanding of how it represents various aspects of biology is required. KaBOB uses [OWL](https://www.w3.org/TR/owl2-primer/) to formulate its representations of biology. Please see the dedicated [knowledge representation wiki page](https://github.com/UCDenver-ccp/kabob/wiki/KaBOB-Knowledge-Representation) for further information.
 
 # Sample Queries
-Please see the dedicated [sample queries wiki page]() for examples of querying an instance of KaBOB.
+Please see the dedicated [sample queries wiki page](https://github.com/UCDenver-ccp/kabob/wiki/Sample-Queries) for examples of querying an instance of KaBOB.
 
 # Contact Information
 For questions about building or querying KaBOB, please [submit an issue](https://github.com/UCDenver-ccp/kabob/issues) to this GitHub repository.
