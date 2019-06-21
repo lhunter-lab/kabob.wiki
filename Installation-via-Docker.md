@@ -3,5 +3,5 @@ The recommended installation makes use of a [pre-built Docker container]() that 
 Building an instance of KaBOB is done in three consecutive steps.
 
 1. [RDF Generation](https://github.com/UCDenver-ccp/kabob/wiki/Installation-Step-%231:-RDF-Generation)
-2. [Backend initialization](NEED URL)
-3. [Load RDF and run forward-chaining rules](NEED URL)
+2. [Backend initialization](https://github.com/UCDenver-ccp/kabob/wiki/Installation-Step-%232:-Backend-initialization)
+3. [Build KaBOB](https://github.com/UCDenver-ccp/kabob/wiki/Installation-Step-%233:-KaBOB-build)
