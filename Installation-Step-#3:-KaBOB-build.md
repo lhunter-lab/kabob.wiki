@@ -2,7 +2,7 @@ The final step of the installation comprises that actual construction of the KaB
 
 To initiate the KaBOB build, run the following command:
 
-> $ backend/scripts/blazegraph-specific-scripts/step3_build-kabob.sh -v $VERSION -k $KEY sh -c "cd /kabob.git && boot build-kabob-blazegraph"
+> $ docker run --rm --net blazegraph-net-$KEY --volumes-from kabob_data-$KEY --volumes-from blazegraph-load-requests-$KEY ucdenverccp/kabob:$VERSION sh -c "cd /kabob.git && boot build-kabob-blazegraph"
 
 where,
 * $KEY is the user-configurable key that was used in Step #1: RDF Generation, e.g. june2019
