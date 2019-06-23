@@ -1,5 +1,5 @@
 ```sparql  
-# find GO biological processes that human proteins participate in
+# find GO biological processes that human proteins participate in, using two example UniProt identifiers as input
 
 PREFIX franzOption_chunkProcessingAllowed: <franz:yes>
 PREFIX franzOption_clauseReorderer: <franz:identity>
