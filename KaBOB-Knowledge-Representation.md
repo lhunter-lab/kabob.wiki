@@ -1,3 +1,3 @@
 Below is a figure showing the general organization of KaBOB. This figure has been simplified such that it is showing mainly instance-based relations. In reality, KaBOB uses class-based restrictions in place of these instance-based relations. This wiki page will be augmented with more accurate depictions of the underlying KR in the future.
 
-![KaBOB schema diagram](https://github.com/bill-baumgartner/kabob/raw/bg-integration/doc/schema/kabob-instance-schema.png)
+![KaBOB schema diagram](https://github.com/UCDenver-ccp/kabob/raw/bg-integration/doc/schema/kabob-instance-schema.png)
