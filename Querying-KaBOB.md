@@ -1,5 +1,7 @@
 There are several ways to query KaBOB once it has been built. This wiki page details a few examples. Note, before submitting queries to Blazegraph, it is worth reading the [Blazegraph documentation regarding ordering of SPARQL statements](https://wiki.blazegraph.com/wiki/index.php/SPARQL_Order_Matters).
 
+There are some example queries on the [Sample Queries wiki page](https://github.com/UCDenver-ccp/kabob/wiki/Sample-Queries).
+
 # Query via the Blazegraph UI
 Perhaps the easiest way to query KaBOB is to use the built-in Blazegraph UI. This is a straight forward way to test queries. It is recommended to use the _LIMIT_ operator when experimenting with queries in the Blazegraph UI, e.g. _LIMIT 100_, to restrict the number of results that are returned.
 
