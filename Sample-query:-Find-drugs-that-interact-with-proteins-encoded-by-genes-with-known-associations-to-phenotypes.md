@@ -1,69 +1,65 @@
 ```sparql
 # Find drugs that interact with proteins encoded by genes with known associations to phenotypes
-prefix franzOption_chunkProcessingAllowed: <franz:yes>
-prefix franzOption_clauseReorderer: <franz:identity>
-
 PREFIX obo_pr: <http://purl.obolibrary.org/obo/pr#>
 PREFIX ccp: <http://ccp.ucdenver.edu/obo/ext/>
+PREFIX kice: <http://ccp.ucdenver.edu/kabob/ice/>
 PREFIX obo: <http://purl.obolibrary.org/obo/>
 
-select ?drug ?drug_label ?target ?target_label ?gene ?gene_label ?phenotype ?phenotype_label {
-  # Start by finding the 'drug' class in bioworld, 
-  # then get all potential drugs within bioworld (subclasses of the 'drug' class).
-  ccp:CHEBI_23888 obo:IAO_0000219 ?drug_bioentity . # CHEBI_23888 = CHEBI:drug; IAO_0000219 = IAO:denotes
-  filter (?drug_bioentity != obo:CHEBI_23888) # CHEBI_23888 = CHEBI:drug
-  ?drug rdfs:subClassOf ?drug_bioentity .
+select distinct ?drug ?drug_label ?protein ?protein_label ?gene ?gene_label ?phenotype ?phenotype_label {
   
-  # Find drugs that are involved in has_participant restrictions 
-  # as the object of owl:someValuesFrom relations .
-  ?drug_sc rdfs:subClassOf ?drug .
-  ?drug_participant_r owl:someValuesFrom ?drug_sc .
-  ?drug_participant_r rdf:type owl:Restriction .
-  ?drug_participant_r owl:onProperty ?has_participant .
-  ccp:RO_0000057 obo:IAO_0000219 ?has_participant . # RO_0000057 = RO:has_participant; IAO_0000219 = IAO:denotes
-  filter (?has_participant != obo:RO_0000057) #RO_0000057 = RO:has_participant
+    # start by finding interactions (binding events) that realize the drug role that inheres in a drug
+    
+    # get binding classes that are constrained by a realizes restriction
+    kice:GO_0005488 obo:IAO_0000219 ?binding .
+    ?binding_event rdfs:subClassOf ?binding .
+    ?binding_event rdfs:subClassOf ?realizes_r .  
+    ?realizes_r rdf:type owl:Restriction .
+    ?realizes_r owl:onProperty ?realizes .
+    kice:BFO_0000055 obo:IAO_0000219 ?realizes .
   
-  # We are looking for drug-target interactions, so here we ensure the 
-  # has_participant restriction is an attribute of a 'binding' event .
-  ?binding_event rdfs:subClassOf ?drug_participant_r .
-  ?binding_event rdfs:subClassOf ?binding .
-  ccp:GO_0005488 obo:IAO_0000219 ?binding . # GO_0005488 = GO:binding; IAO_0000219 = IAO:denotes
-  filter (?binding != obo:GO_0005488) # GO_0005488 = GO:binding
-  
-  # Now find other participants in the binding event (most likely target proteins)
-  ?binding_event rdfs:subClassOf ?target_participant_r .
-  ?target_participant_r rdf:type owl:Restriction .
-  ?target_participant_r owl:onProperty ?has_participant .
-  ?target_participant_r owl:someValuesFrom ?target_sc .
-  ?target_sc rdfs:subClassOf ?target .
-  
-  # From the target, find any genes that are templates for the drug targets
-  # by following has_gene_template restrictions. Note that the has_gene_template
-  # restrictions work on the canonical bioentities themselves (and not subclasses
-  # of the canonical bioentities).
-  ?target rdfs:subClassOf ?has_gene_template_r .
-  ?has_gene_template_r rdf:type owl:Restriction .
-  ?has_gene_template_r owl:onProperty ?has_gene_template .
-  <http://ccp.ucdenver.edu/obo/ext/pr#has_gene_template> obo:IAO_0000219 ?has_gene_template . # IAO_0000219 = IAO:denotes
-  filter(?has_gene_template != <http://purl.obolibrary.org/obo/pr#has_gene_template>)
-  ?has_gene_template_r owl:someValuesFrom ?gene .
-  
-  # Find things that the gene causes_or_contributes_to. Currently results will be 
-  # limited to phenotypes b/c that is what is currently represented in kabob.
-  ?gene_sc rdfs:subClassOf ?gene .
-  ?gene_sc rdfs:subClassOf ?cause_r . 
-  ?cause_r rdf:type owl:Restriction .
-  ?cause_r owl:onProperty ?causes_or_contributes_to_condition .
-  ccp:RO_0003302 obo:IAO_0000219 ?causes_or_contributes_to_condition . # RO_0003302 = RO:causes_or_contributes_to; IAO_0000219 = IAO:denotes
-  filter (?causes_or_contributes_to_condition != obo:RO_0003302) # RO_0003302 = RO:causes_or_contributes_to
-  ?cause_r owl:someValuesFrom ?phenotype_sc .
-  ?phenotype_sc rdfs:subClassOf ?phenotype .
-  
-  # collect labels to return
-  ?drug rdfs:label ?drug_label .
-  ?target rdfs:label ?target_label .
-  ?phenotype rdfs:label ?phenotype_label .
-  ?gene rdfs:label ?gene_label .
-  
-  }
+    # the realizes restriction is over drug_role and inheres_in the drug
+    ?realizes_r owl:someValuesFrom ?inheres .
+    ?inheres rdfs:subClassOf ?drug_role .
+    kice:CHEBI_23888 obo:IAO_0000219 ?drug_role .
+    ?inheres rdfs:subClassOf ?inheres_in_r .
+    ?inheres_in_r rdf:type owl:Restriction .
+    ?inheres_in_r owl:onProperty ?inheres_in .
+    kice:RO_0000052 obo:IAO_0000219 ?inheres_in .
+    ?inheres_in_r owl:someValuesFrom ?drug_sc .
+    ?drug_sc rdfs:subClassOf ?drug .
+    ?drug_id obo:IAO_0000219 ?drug .
+    
+    # now return to the binding event and get a has_participant constraint with the participant not being the drug
+    ?binding_event rdfs:subClassOf ?has_participant_r .
+    ?has_participant_r rdf:type owl:Restriction .
+    ?has_participant_r owl:onProperty ?has_participant .
+    kice:RO_0000057 obo:IAO_0000219 ?has_participant .
+    ?has_participant_r owl:someValuesFrom ?protein_sc .
+    filter (?protein_sc != ?drug_sc)
+    
+    # because the participant is not a drug, it is likely a gene product so follow the has_gene_template constraint to get the gene
+    ?protein_sc rdfs:subClassOf ?protein .
+    ?protein rdfs:subClassOf ?has_gene_template_r .
+    ?has_gene_template_r rdf:type owl:Restriction .
+    ?has_gene_template_r owl:onProperty ?has_gene_template .
+    <http://ccp.ucdenver.edu/kabob/ice/pr#has_gene_template> obo:IAO_0000219 ?has_gene_template . # IAO_0000219 = IAO:denotes
+    ?has_gene_template_r owl:someValuesFrom ?gene .
+    
+    # now look for genes associated with phenotypes
+    ?gene_sc rdfs:subClassOf ?gene .
+    ?gene_sc rdfs:subClassOf ?cause_r . 
+    ?cause_r rdf:type owl:Restriction .
+    ?cause_r owl:onProperty ?causes_or_contributes_to_condition .
+    kice:RO_0003302 obo:IAO_0000219 ?causes_or_contributes_to_condition . # RO_0003302 = RO:causes_or_contributes_to; IAO_0000219 = IAO:denotes
+    ?cause_r owl:someValuesFrom ?phenotype_sc .
+    ?phenotype_sc rdfs:subClassOf ?phenotype .
+    ?pheno_id obo:IAO_0000219 ?phenotype .
+    
+    # get labels to return
+    ?drug rdfs:label ?drug_label .
+    ?protein rdfs:label ?protein_label .
+    ?phenotype rdfs:label ?phenotype_label .
+    ?gene rdfs:label ?gene_label .
+   
+}
 ```
