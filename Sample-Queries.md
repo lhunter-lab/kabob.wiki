@@ -8,7 +8,7 @@ These queries demonstrate how to learn about which data sources have been import
 
 # Information Content Entity (ICE) queries
 Here are example queries that one might want to ask about the ICE space in KaBOB.
-* [[Sample query: What database records have links to PubMed identifiers?]]
+* [[Sample query: What database record types have links to PubMed identifiers?]]
 
 # Biological queries
 Here are example queries that one might ask about the biological representations comprising KaBOB.
