@@ -1,4 +1,4 @@
-The recommended installation makes use of a [pre-built Docker container]() that has all required dependencies installed.
+The recommended installation makes use of a [pre-built Docker container](https://cloud.docker.com/u/ucdenverccp/repository/docker/ucdenverccp/kabob) that has all required dependencies installed.
 
 Building an instance of KaBOB is done in three consecutive steps:
 
