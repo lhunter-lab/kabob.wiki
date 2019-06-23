@@ -11,6 +11,9 @@ Here are example queries that one might want to ask about the ICE space in KaBOB
 * [[Sample query: What database records have links to PubMed identifiers?]]
 
 # Biological queries
-Here are example queries that one might ask about the biological representations comprising KaBOB. Queries marked with an asterisk (*) are taken from the original KaBOB paper.
+Here are example queries that one might ask about the biological representations comprising KaBOB.
 
+* [[Sample query: Find GO biological processes in which human proteins participate]]
+* [[Sample query: Find GO cellular components in which human proteins are located]]
+* [[Sample query: Find GO molecular functions in which human proteins participate]]
 * [[Sample query: Find drugs that interact with proteins encoded by genes with known associations to phenotypes]]
