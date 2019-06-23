@@ -45,7 +45,6 @@ SELECT DISTINCT ?protein_name ?GOmf_name WHERE {
    ?mf_sc rdfs:subClassOf ?GOmf .
    ?GOmf rdfs:subClassOf* ?mf .
    kice:GO_0003674 obo:IAO_0000219 ?mf . # GO_0003674 = GO:molecular function; IAO_0000219 = IAO:denotes
-   #filter (?mf != obo:GO_0003674) # GO_0003674 = GO:molecular function
    ?GOmf rdfs:label ?GOmf_name .
                                                                                                                                                   
 }
