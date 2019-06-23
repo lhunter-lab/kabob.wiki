@@ -40,14 +40,11 @@ SELECT DISTINCT ?protein_name ?GOcc_name WHERE {
    ?trans_restriction rdf:type owl:Restriction .
    ?trans_restriction owl:onProperty ?transports .
    kice:RO_0002313 obo:IAO_0000219 ?transports . # RO_0000057 = RO:transports; IAO_0000219 = IAO:denotes
-   #filter (?transports != obo:RO_0002313) #RO_0002313 = RO:transports
 
    # create a subclass of localization that is constrained by the transports_or_maintains_localization_of restriction above
    ?localization_sc rdfs:subClassOf ?trans_restriction .
    ?localization_sc rdfs:subClassOf ?localization .
    kice:GO_0051179 obo:IAO_0000219 ?localization . # GO_0051179 = GO:localization; IAO_0000219 = IAO:denotes
-   #filter (?localization != obo:GO_0051179) # GO_0051179 = GO:localization
-   #?localization rdfs:label ?localization_name .
   
    # add a has target end location restriction to the localization process
    ?localization_sc rdfs:subClassOf ?target_restriction .
@@ -55,7 +52,6 @@ SELECT DISTINCT ?protein_name ?GOcc_name WHERE {
    ?target_restriction owl:onProperty ?targets .
    kice:RO_0002339 obo:IAO_0000219 ?targets . # RO_0000057 = RO:transports; IAO_0000219 = IAO:denotes
    ?target_restriction owl:someValuesFrom ?specCC .
-   #filter (?targets != obo:RO_0002339) #RO_0002313 = RO:has target end location
 
    # get target of the localization and constrain it to be a GO cellular component
    ?specCC rdfs:subClassOf ?GOcc .
