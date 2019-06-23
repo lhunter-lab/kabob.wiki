@@ -26,8 +26,8 @@ where,
 To restart the container it must first be removed (note that the actual data in the triple store is stored in a separate volume so that it is safe to remove the container), and then restarted. You can achieve a restart with the following command sequence:
 
 > $ docker rm blazegraph-$KEY <br/>
-> $ docker run -d -p 8889:9999 \\ \
-       --net blazegraph-net-$KEY \\ \
-       --volumes-from blazegraph-data-$KEY --volumes-from kabob_data-$KEY --volumes-from blazegraph-load-requests-$KEY \\ \
-       --name blazegraph-$KEY ccp/blazegraph:v2.1.4
+> $ docker run -d -p 8889:9999 
+      --net blazegraph-net-$KEY 
+      --volumes-from blazegraph-data-$KEY --volumes-from kabob_data-$KEY --volumes-from blazegraph-load-requests-$KEY 
+      --name blazegraph-$KEY ccp/blazegraph:v2.1.4
 
