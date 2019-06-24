@@ -6,7 +6,7 @@ In this step, the build process downloads sources of molecular biology informati
 2. Manually download the PharmGKB relationships file. Downloading this file used to require a license which kept it from being downloaded automatically. A future release of KaBOB may not require this particular manual step. Unzip the download and place the `relationships.tsv` file in a directory of your choosing (referred to as _/path/to/pharmgkb/_ in subsequent steps).
 2. Clone this repository to a machine that has Docker installed and initiate RDF generation using the following commands:
 
-> $ git clone --branch bg-integration https://github.com/UCDenver-ccp/kabob.git ./kabob.git <br/>
+> $ git clone --branch 2.0.0-BG_0.7.3 https://github.com/UCDenver-ccp/kabob.git ./kabob.git <br/>
 > $ cd kabob.git <br/>
 > $ backend/scripts/step1_rdf-gen.sh -v $VERSION -k $KEY -c $NUM_PROC -d /path/to/drugbank/full\ database.xml -p /path/to/pharmgkb/relationships.tsv <br/>
 
