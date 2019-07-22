@@ -6,13 +6,13 @@ In this step, the build process downloads sources of molecular biology informati
 2. Manually download the PharmGKB relationships file. Downloading this file used to require a license which kept it from being downloaded automatically. A future release of KaBOB may not require this particular manual step. Unzip the download and place the `relationships.tsv` file in a directory of your choosing (referred to as _/path/to/pharmgkb/_ in subsequent steps).
 2. Clone this repository to a machine that has Docker installed and initiate RDF generation using the following commands:
 
-> $ git clone --branch 2.0.0-BG_0.7.3 https://github.com/UCDenver-ccp/kabob.git ./kabob.git <br/>
+> $ git clone --branch v2.0.0-BG_0.7.3 https://github.com/UCDenver-ccp/kabob.git ./kabob.git <br/>
 > $ cd kabob.git <br/>
 > $ backend/scripts/step1_rdf-gen.sh -v $VERSION -k $KEY -c $NUM_PROC -d /path/to/drugbank/full\ database.xml -p /path/to/pharmgkb/relationships.tsv <br/>
 
 where,
 * $KEY is a user-configurable key that will be used to mark Docker containers for a specific build, e.g. `june2019`. Keys should not include spaces.
-* $VERSION is the version of the pre-built KaBOB Docker container to use. Available versions are listed [here](https://github.com/UCDenver-ccp/kabob/releases) as well as [here](put dockerhub tag link here).
+* $VERSION is the version of the pre-built KaBOB Docker container to use. Available versions are listed [here](https://cloud.docker.com/u/ucdenverccp/repository/docker/ucdenverccp/kabob/tags).
 * $NUM_PROC is an integer (1-5) representing the number of Docker containers to use for RDF generation. A value of 1 will cause RDF generation to process each resource serially, while a value of 5 will parallelize the RDF generation process to some degree. Note that disk I/O is likely the limiting factor (not compute power) when considering parallelizing the RDF generation process.
 
 ## Monitor RDF generation
