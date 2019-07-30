@@ -29,5 +29,5 @@ To restart the container it must first be removed (note that the actual data in 
 > $ docker run -d -p 8889:9999 
       --net blazegraph-net-$KEY 
       --volumes-from blazegraph-data-$KEY --volumes-from kabob_data-$KEY --volumes-from blazegraph-load-requests-$KEY 
-      --name blazegraph-$KEY ccp/blazegraph:v2.1.4
+      --name blazegraph-$KEY ucdenverccp/blazegraph:v2.1.4
 
